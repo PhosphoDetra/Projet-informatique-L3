@@ -163,17 +163,23 @@ public class PlayerController : Agent
             spriteRenderer.flipX = false;
             }
         
+        if(moveAction > 0.1f)
+        {
+            AddReward(-0.001f);//on lui donne une petite punition a chaque mouvement pour faire en sorte qu'il optimise ses input
+        }
+
         rb.linearVelocity = new Vector2(moveInput * vitesse, rb.linearVelocityY);
 
         //float limiteBasseEcran = localCamera.transform.localPosition.y - localCamera.orthographicSize;
-
+        
         //limite de la mort 
-        if(transform.localPosition.y < -6f)//fix
+        if(transform.localPosition.y < -6f)//fixe
         {
-            SetReward(-1f); //punit l'agent car tomber
+            SetReward(-1f); //punit l'agent car mort (tomber)
             EndEpisode(); //cut de la partie qui redemarre OnEpisodeBegin
 
         }
+
         /*
         if(transform.localPosition.y > hauteurMaxAtteinte)
         {
@@ -201,4 +207,19 @@ public class PlayerController : Agent
             discreteActions[0] = 2; //droite
         }
     }
+
+    void OisionEnter2D(Collision2D collision)
+    {
+        if(collision.gameObject.CompareTag("Platform"))
+        {
+            float distanceCentre = Mathf.Abs(transform.position.x - collision.transform.position.x);
+
+            if(distanceCentre < 0.2f)
+            {
+                AddReward(0.05f);
+            }
+        }
+    }
 }
+
+

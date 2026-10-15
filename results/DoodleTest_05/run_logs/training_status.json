@@ -1,0 +1,29 @@
+{
+    "DoodleJump": {
+        "checkpoints": [
+            {
+                "steps": 20445,
+                "file_path": "results\\DoodleTest_05\\DoodleJump\\DoodleJump-20445.onnx",
+                "reward": 19.462719241778057,
+                "creation_time": 1790950406.7068317,
+                "auxillary_file_paths": [
+                    "results\\DoodleTest_05\\DoodleJump\\DoodleJump-20445.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 20445,
+            "file_path": "results\\DoodleTest_05\\DoodleJump.onnx",
+            "reward": 19.462719241778057,
+            "creation_time": 1790950406.7068317,
+            "auxillary_file_paths": [
+                "results\\DoodleTest_05\\DoodleJump\\DoodleJump-20445.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "0.30.0",
+        "torch_version": "2.8.0+cpu"
+    }
+}

@@ -5,8 +5,11 @@ using UnityEngine;
 
 public class PlatformSpawner : MonoBehaviour
 {
-
-    public GameObject Platform;//appelle de notre platefrom
+    //appelle de nos différente platefrom
+    public GameObject Platform;
+    public GameObject PlatformBleu;
+    public GameObject PlatformBlanc;
+    public GameObject PlatformMarron;
 
     public float distanceMin = 1.5f;
     public float distanceMax = 3.0f;
@@ -18,9 +21,12 @@ public class PlatformSpawner : MonoBehaviour
 
     private List<GameObject> LPlatforms = new List<GameObject>();
 
+    private ScoreController scoreC;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        scoreC = Object.FindAnyObjectByType<ScoreController>();
         for(int i = 0; i < 10; i++)
         {
             SpawnPlatform();
@@ -39,7 +45,14 @@ public class PlatformSpawner : MonoBehaviour
         {
             GameObject plat = LPlatforms[i];
 
-            if(plat != null && plat.transform.localPosition.y < -8.0f)
+            //supprime les platforms définitivement si elle a deja été détruite
+            if(plat == null)
+            {
+                LPlatforms.RemoveAt(i);
+                continue;
+            }
+            //sécurité
+            if(plat.transform.localPosition.y < -8.0f)
             {
                 Destroy(plat);
                 LPlatforms.RemoveAt(i);
@@ -51,8 +64,11 @@ public class PlatformSpawner : MonoBehaviour
     {
         float rX = Random.Range(-limiteEcranX,limiteEcranX);
         distancePlatformBase += Random.Range(distanceMin,distanceMax);
-
-        GameObject newPlatform = Instantiate(Platform, this.transform.parent);
+        
+        
+        float scoreJ = scoreC.score;
+        GameObject plateformeChoisie = RandomPlatform(scoreJ);
+        GameObject newPlatform = Instantiate(plateformeChoisie, this.transform.parent);
         //crée un clone de notre platform a l'endroit crée aléatoirement selon nos conditions
 
         newPlatform.transform.localPosition = new Vector3(rX,distancePlatformBase, 0f);
@@ -61,6 +77,58 @@ public class PlatformSpawner : MonoBehaviour
         //ajout pour pouvoir s'en souvenir
     }
 
+
+    GameObject RandomPlatform(float scoreJ)
+    {   
+        Debug.Log("Le Spawner a reçu le score : " + scoreJ);
+        //choisit une palatform de manière aléatoire en fonction de l'avancer du joueur pour diversifier le jeux et la compléxiter
+        int chance = Random.Range(1, 101);
+        if(scoreJ < 50f)
+        {
+            return Platform;
+        }else if(scoreJ < 100f)
+        {
+            if(chance <= 80)
+            {
+                return Platform;
+            }
+            else
+            {
+                return PlatformBleu;
+            }
+        }else if(scoreJ < 150f)
+        {
+            if(chance <= 70)
+        {
+            return Platform;
+        }
+        else if(chance <= 90)
+        {
+            return PlatformBleu;
+        }
+        else
+        {
+            return PlatformMarron;
+        }
+        }else
+        {
+            if(chance <= 65)
+            {
+                return Platform;
+            }
+            else if(chance <= 80)
+            {
+                return PlatformBleu;
+            }
+            else if(chance <= 90)
+            {
+                return PlatformMarron;
+            }else
+            {
+                return PlatformBlanc;
+            }
+        }
+    }
     public void MouvementPlatforme(float deplacementY)
     {
         foreach(GameObject plat in LPlatforms)

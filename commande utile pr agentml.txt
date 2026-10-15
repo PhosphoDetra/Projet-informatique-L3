@@ -1,0 +1,12 @@
+lagents-learn doodle.yaml --run-id=
+
+--resume
+
+--initialize-from=
+
+--force
+
+conda activate doodle-rl    
+
+
+tensorboard --logdir results

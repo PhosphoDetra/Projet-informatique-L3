@@ -1,0 +1,42 @@
+{
+    "name": "root",
+    "metadata": {
+        "timer_format_version": "0.1.0",
+        "start_time_seconds": "1790950226",
+        "python_version": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+        "command_line_arguments": "C:\\Anaconda\\envs\\doodle-rl\\Scripts\\mlagents-learn doodle.yaml --run-id=DoodleTest_04 --initialize-from=DoodleTest_02",
+        "mlagents_version": "0.30.0",
+        "mlagents_envs_version": "0.30.0",
+        "communication_protocol_version": "1.5.0",
+        "pytorch_version": "2.8.0+cpu",
+        "numpy_version": "1.21.2",
+        "end_time_seconds": "1790950288"
+    },
+    "total": 62.15666349999999,
+    "count": 1,
+    "self": 0.006364699999991785,
+    "children": {
+        "run_training.setup": {
+            "total": 0.17366599999999988,
+            "count": 1,
+            "self": 0.17366599999999988
+        },
+        "TrainerController.start_learning": {
+            "total": 61.976632800000004,
+            "count": 1,
+            "self": 9.980000001519329e-05,
+            "children": {
+                "TrainerController._reset_env": {
+                    "total": 61.9765185,
+                    "count": 1,
+                    "self": 61.9765185
+                },
+                "TrainerController._save_models": {
+                    "total": 1.4499999991812729e-05,
+                    "count": 1,
+                    "self": 1.4499999991812729e-05
+                }
+            }
+        }
+    }
+}

@@ -1,5 +1,6 @@
 using UnityEngine;
-using TMPro;//pour pouvoir modifier le mesh/text
+using TMPro;
+using Unity.VisualScripting;//pour pouvoir modifier le mesh/text
 
 public class ScoreController : MonoBehaviour
 {
@@ -8,7 +9,10 @@ public class ScoreController : MonoBehaviour
 
     private TMP_Text scoreTxt;
     
-    private float score = 0.0f; //pour avoir en mémoire la hauteur max
+    public float score = 0.0f; //pour avoir en mémoire la hauteur
+    private float scoreMax = 0.0f; //pour avoir en mémoire la hauteur max
+
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -25,6 +29,8 @@ public class ScoreController : MonoBehaviour
     public void AjouterScore(float points)
     {
         score += points;
+        //deux scores, un qui est dedier au doodle et un autre pour pouvoir jusqu'ou il est aller
+        scoreMax = Mathf.Max(score,scoreMax);
         UpdateScoreDisplay();
     }
 
@@ -39,7 +45,7 @@ public class ScoreController : MonoBehaviour
     {
         if (scoreTxt != null) 
         {
-        scoreTxt.text = "Score: " + Mathf.RoundToInt(score * 10.0f).ToString();
+        scoreTxt.text = "Score: " + Mathf.RoundToInt(scoreMax * 10.0f).ToString();
         }
     }
 }
