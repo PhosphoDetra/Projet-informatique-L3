@@ -26,6 +26,7 @@ public class PlatformMarron : MonoBehaviour
             //la platfoerm tombe et le joueur passe donc attraver 
             doitTomber = true;
             GetComponent<Collider2D>().enabled = false;
+            gameObject.tag = "Untagged";
         }
         
 
@@ -34,7 +35,7 @@ public class PlatformMarron : MonoBehaviour
 
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         //si parfois la platform se retrouve en dessous d'un certain niveau elle est automatiquement détruite
         if(transform.localPosition.y < -8.0f)

@@ -23,7 +23,7 @@ public class PlatformBleu : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         
         //bouge la platform de droite a gauche dans la limite du l'écran
@@ -38,11 +38,11 @@ public class PlatformBleu : MonoBehaviour
         
         if(droite == true)
         {
-            transform.localPosition = new Vector3(transform.localPosition.x+0.01f,transform.localPosition.y,transform.localPosition.z);
+            transform.localPosition = new Vector3(transform.localPosition.x+0.08f,transform.localPosition.y,transform.localPosition.z);
         }
         if(droite == false)
         {
-            transform.localPosition = new Vector3(transform.localPosition.x-0.01f,transform.localPosition.y,transform.localPosition.z);
+            transform.localPosition = new Vector3(transform.localPosition.x-0.08f,transform.localPosition.y,transform.localPosition.z);
         }
 
         //si parfois la platform se retrouve en dessous d'un certain niveau elle est automatiquement détruite

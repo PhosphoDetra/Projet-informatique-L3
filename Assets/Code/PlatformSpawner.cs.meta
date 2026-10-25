@@ -8,6 +8,7 @@ MonoImporter:
   - PlatformBleu: {fileID: 7022217596037495445, guid: 6f27ceedee10dac47a19a12abab42fed, type: 3}
   - PlatformBlanc: {fileID: 7022217596037495445, guid: bbb2c8c841006264d821d5138f2c3ea9, type: 3}
   - PlatformMarron: {fileID: 7022217596037495445, guid: 5a3beb1da11ffb5499ccec116d21e9aa, type: 3}
+  - prefabJetpack: {fileID: 1055695936607268825, guid: 49c93cf0f2a732f4a8800b5179d0f50d, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

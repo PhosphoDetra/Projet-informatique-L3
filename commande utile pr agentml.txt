@@ -1,4 +1,4 @@
-lagents-learn doodle.yaml --run-id=
+mlagents-learn doodle.yaml --run-id=
 
 --resume
 
@@ -10,3 +10,14 @@ conda activate doodle-rl
 
 
 tensorboard --logdir results
+
+
+https://www.youtube.com/watch?v=VnpRp7ZglfA
+
+timecode important 
+
+9:27
+
+cd \Unity\Porjet\Essaie\Projet informatique L3
+
+mlagents-learn doodle.yaml --run-id=Doodle_Test_15 --initialize-from=Doodle_Test_14

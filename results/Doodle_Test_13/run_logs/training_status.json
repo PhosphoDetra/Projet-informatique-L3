@@ -1,0 +1,47 @@
+{
+    "DoodleJump": {
+        "checkpoints": [
+            {
+                "steps": 499982,
+                "file_path": "results\\Doodle_Test_13\\DoodleJump\\DoodleJump-499982.onnx",
+                "reward": 6.6512672901153564,
+                "creation_time": 1792060919.8778052,
+                "auxillary_file_paths": [
+                    "results\\Doodle_Test_13\\DoodleJump\\DoodleJump-499982.pt"
+                ]
+            },
+            {
+                "steps": 999955,
+                "file_path": "results\\Doodle_Test_13\\DoodleJump\\DoodleJump-999955.onnx",
+                "reward": 10.690684159596762,
+                "creation_time": 1792061309.8320498,
+                "auxillary_file_paths": [
+                    "results\\Doodle_Test_13\\DoodleJump\\DoodleJump-999955.pt"
+                ]
+            },
+            {
+                "steps": 1189833,
+                "file_path": "results\\Doodle_Test_13\\DoodleJump\\DoodleJump-1189833.onnx",
+                "reward": null,
+                "creation_time": 1792061530.067177,
+                "auxillary_file_paths": [
+                    "results\\Doodle_Test_13\\DoodleJump\\DoodleJump-1189833.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 1189833,
+            "file_path": "results\\Doodle_Test_13\\DoodleJump.onnx",
+            "reward": null,
+            "creation_time": 1792061530.067177,
+            "auxillary_file_paths": [
+                "results\\Doodle_Test_13\\DoodleJump\\DoodleJump-1189833.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "0.30.0",
+        "torch_version": "2.8.0+cpu"
+    }
+}

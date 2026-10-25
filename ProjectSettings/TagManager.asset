@@ -8,6 +8,9 @@ TagManager:
   - PlatformBleu
   - PlatformBlanc
   - PlatformMarron
+  - Jetpack
+  - Ressort
+  - Casquette
   layers:
   - Default
   - TransparentFX
