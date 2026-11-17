@@ -1,0 +1,47 @@
+{
+    "name": "root",
+    "metadata": {
+        "timer_format_version": "0.1.0",
+        "start_time_seconds": "1794353291",
+        "python_version": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+        "command_line_arguments": "C:\\Anaconda\\envs\\doodle-rl\\Scripts\\mlagents-learn doodle.yaml --run-id=Run_Build_Curricullum02 --env=Unity\\Porjet\\Essaie\\Projet informatique L3\\Builds\\Projet informatique L3.exe --initialize-from=Doodle_Test_603",
+        "mlagents_version": "0.30.0",
+        "mlagents_envs_version": "0.30.0",
+        "communication_protocol_version": "1.5.0",
+        "pytorch_version": "2.8.0+cpu",
+        "numpy_version": "1.21.2",
+        "end_time_seconds": "1794353294"
+    },
+    "total": 2.6273576,
+    "count": 1,
+    "self": 0.00699819999999951,
+    "children": {
+        "run_training.setup": {
+            "total": 0.2596612999999999,
+            "count": 1,
+            "self": 0.2596612999999999
+        },
+        "TrainerController.start_learning": {
+            "total": 2.3606981000000005,
+            "count": 1,
+            "self": 0.00028760000000094266,
+            "children": {
+                "TrainerController._reset_env": {
+                    "total": 2.3603990999999995,
+                    "count": 1,
+                    "self": 2.3603990999999995
+                },
+                "trainer_threads": {
+                    "total": 7.999999995789153e-07,
+                    "count": 1,
+                    "self": 7.999999995789153e-07
+                },
+                "TrainerController._save_models": {
+                    "total": 1.0600000000415832e-05,
+                    "count": 1,
+                    "self": 1.0600000000415832e-05
+                }
+            }
+        }
+    }
+}

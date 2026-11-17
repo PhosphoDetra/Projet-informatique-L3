@@ -1,0 +1,59 @@
+{
+    "alien_spawn_chance": {
+        "lesson_num": 0
+    },
+    "DoodleJump": {
+        "checkpoints": [
+            {
+                "steps": 499875,
+                "file_path": "results\\Run_Build_Curricullum01\\DoodleJump\\DoodleJump-499875.onnx",
+                "reward": 464.9783629008702,
+                "creation_time": 1794354194.941673,
+                "auxillary_file_paths": [
+                    "results\\Run_Build_Curricullum01\\DoodleJump\\DoodleJump-499875.pt"
+                ]
+            },
+            {
+                "steps": 999888,
+                "file_path": "results\\Run_Build_Curricullum01\\DoodleJump\\DoodleJump-999888.onnx",
+                "reward": null,
+                "creation_time": 1794354674.4153152,
+                "auxillary_file_paths": [
+                    "results\\Run_Build_Curricullum01\\DoodleJump\\DoodleJump-999888.pt"
+                ]
+            },
+            {
+                "steps": 1499999,
+                "file_path": "results\\Run_Build_Curricullum01\\DoodleJump\\DoodleJump-1499999.onnx",
+                "reward": 643.6952806796346,
+                "creation_time": 1794355135.0498002,
+                "auxillary_file_paths": [
+                    "results\\Run_Build_Curricullum01\\DoodleJump\\DoodleJump-1499999.pt"
+                ]
+            },
+            {
+                "steps": 1547320,
+                "file_path": "results\\Run_Build_Curricullum01\\DoodleJump\\DoodleJump-1547320.onnx",
+                "reward": null,
+                "creation_time": 1794355177.151829,
+                "auxillary_file_paths": [
+                    "results\\Run_Build_Curricullum01\\DoodleJump\\DoodleJump-1547320.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 1547320,
+            "file_path": "results\\Run_Build_Curricullum01\\DoodleJump.onnx",
+            "reward": null,
+            "creation_time": 1794355177.151829,
+            "auxillary_file_paths": [
+                "results\\Run_Build_Curricullum01\\DoodleJump\\DoodleJump-1547320.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "0.30.0",
+        "torch_version": "2.8.0+cpu"
+    }
+}

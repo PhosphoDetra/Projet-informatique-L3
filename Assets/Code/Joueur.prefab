@@ -161,7 +161,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.2023809, y: 1.1666666}
+    oldSize: {x: 1.0952381, y: 1.0714285}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -190,6 +190,8 @@ MonoBehaviour:
   scoreManager: {fileID: 0}
   vitesseJetpack: 10
   dureeJetpack: 2
+  Projectile: {fileID: 5348675252063551039, guid: 854c690a8e90b6d42a8f32c27a15402d, type: 3}
+  BaseTir: {fileID: 0}
 --- !u!114 &4223581795259163730
 MonoBehaviour:
   m_ObjectHideFlags: 0

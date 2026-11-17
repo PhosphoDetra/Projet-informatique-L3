@@ -1,7 +1,6 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-
+using Unity.MLAgents;
 
 public class PlatformSpawner : MonoBehaviour
 {
@@ -10,6 +9,13 @@ public class PlatformSpawner : MonoBehaviour
     public GameObject PlatformBleu;
     public GameObject PlatformBlanc;
     public GameObject PlatformMarron;
+
+    public GameObject prefabAlien;
+    public float chanceAlien = 4.0f; //2% 
+
+    private float currentChanceAlien = 0f;
+
+    private float alienHauteurVerticalOffset = 1.0f; //hauteur par dessus la platfoerm
 
     public GameObject prefabJetpack; 
     public float chanceJetpack = 1.0f;// = 2%
@@ -37,7 +43,7 @@ public class PlatformSpawner : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        if (distancePlatformBase < hauteurMaxEcran)
+        while (distancePlatformBase < hauteurMaxEcran)
         {
             SpawnPlatform();
         }
@@ -79,23 +85,32 @@ public class PlatformSpawner : MonoBehaviour
         }
 
         GameObject plateformeChoisie = RandomPlatform(scoreJ);
-        GameObject newPlatform = Instantiate(plateformeChoisie, this.transform.parent);
-        //crée un clone de notre platform a l'endroit crée aléatoirement selon nos conditions
 
-        newPlatform.transform.localPosition = new Vector3(rX,distancePlatformBase, 0f);
+        GameObject newPlatform = Instantiate(plateformeChoisie, transform);
+        newPlatform.transform.localPosition = new Vector3(rX, distancePlatformBase, 0f);
 
         LPlatforms.Add(newPlatform);
         //ajout pour pouvoir s'en souvenir
 
+        
         if(plateformeChoisie != PlatformMarron)
         {
             float chanceBonus = Random.Range(0f, 100f);
-
+            Vector3 parentScale = newPlatform.transform.localScale;
+            //actuallise la difficulter pour l'alien 
             if (chanceBonus <= chanceJetpack)
             {
                 GameObject jetpack = Instantiate(prefabJetpack, newPlatform.transform);
                 jetpack.transform.localPosition = new Vector3(0f, 0.8f, 0f);
+                jetpack.transform.localScale = new Vector3(3f / parentScale.x, 3f / parentScale.y, 3f / parentScale.z);
             }
+            else if (chanceBonus <= chanceJetpack + currentChanceAlien)
+            {
+                GameObject alien = Instantiate(prefabAlien, newPlatform.transform);
+                alien.transform.localPosition = new Vector3(0f, alienHauteurVerticalOffset, 0f);
+                alien.transform.localScale = new Vector3(1.5f / parentScale.x, 1.5f / parentScale.y, 1.5f / parentScale.z);
+            }
+
         }
     }
 
@@ -187,25 +202,38 @@ GameObject RandomPlatform(float scoreJ)
         distancePlatformBase -= deplacementY;
     }
 
+    public void UpdateCurriculumParameters()
+    {
+        if (Academy.IsInitialized)
+        {
+            currentChanceAlien = Academy.Instance.EnvironmentParameters.GetWithDefault("alien_spawn_chance", 0f);
+        }
+    }
+
     public void ResetSpawner()
     {
-        foreach (GameObject platform in LPlatforms)
+
+        UpdateCurriculumParameters();
+
+        foreach (Transform child in transform)
         {
-            if(platform != null)
-        {
-            Destroy(platform);
-        }
+            Destroy(child.gameObject);
         }
         LPlatforms.Clear(); // vide la liste
 
+        transform.localPosition = Vector3.zero;
+        dernierePlateformeCree = null;
         distancePlatformBase = -2f;
+
         GameObject basePlatform = Instantiate(Platform, transform);
         basePlatform.transform.localPosition = new Vector3(0f, distancePlatformBase, 0f);
         LPlatforms.Add(basePlatform);
 
-        while (distancePlatformBase < hauteurMaxEcran)
+        int limiteSecurite = 0;
+        while (distancePlatformBase < hauteurMaxEcran && limiteSecurite < 50)
         {
             SpawnPlatform();
+            limiteSecurite++;
         }
     }
 }

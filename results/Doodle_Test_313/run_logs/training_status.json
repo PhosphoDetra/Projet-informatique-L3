@@ -1,0 +1,65 @@
+{
+    "DoodleJump": {
+        "checkpoints": [
+            {
+                "steps": 13499966,
+                "file_path": "results\\Doodle_Test_313\\DoodleJump\\DoodleJump-13499966.onnx",
+                "reward": 197.94314547018573,
+                "creation_time": 1792961989.6022098,
+                "auxillary_file_paths": [
+                    "results\\Doodle_Test_313\\DoodleJump\\DoodleJump-13499966.pt"
+                ]
+            },
+            {
+                "steps": 13999993,
+                "file_path": "results\\Doodle_Test_313\\DoodleJump\\DoodleJump-13999993.onnx",
+                "reward": 209.03112580627203,
+                "creation_time": 1792962301.3780644,
+                "auxillary_file_paths": [
+                    "results\\Doodle_Test_313\\DoodleJump\\DoodleJump-13999993.pt"
+                ]
+            },
+            {
+                "steps": 14499922,
+                "file_path": "results\\Doodle_Test_313\\DoodleJump\\DoodleJump-14499922.onnx",
+                "reward": 464.8855073451996,
+                "creation_time": 1792962585.2661152,
+                "auxillary_file_paths": [
+                    "results\\Doodle_Test_313\\DoodleJump\\DoodleJump-14499922.pt"
+                ]
+            },
+            {
+                "steps": 14999968,
+                "file_path": "results\\Doodle_Test_313\\DoodleJump\\DoodleJump-14999968.onnx",
+                "reward": 283.4321587264538,
+                "creation_time": 1792962868.753616,
+                "auxillary_file_paths": [
+                    "results\\Doodle_Test_313\\DoodleJump\\DoodleJump-14999968.pt"
+                ]
+            },
+            {
+                "steps": 15000224,
+                "file_path": "results\\Doodle_Test_313\\DoodleJump\\DoodleJump-15000224.onnx",
+                "reward": 283.4321587264538,
+                "creation_time": 1792962868.85716,
+                "auxillary_file_paths": [
+                    "results\\Doodle_Test_313\\DoodleJump\\DoodleJump-15000224.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 15000224,
+            "file_path": "results\\Doodle_Test_313\\DoodleJump.onnx",
+            "reward": 283.4321587264538,
+            "creation_time": 1792962868.85716,
+            "auxillary_file_paths": [
+                "results\\Doodle_Test_313\\DoodleJump\\DoodleJump-15000224.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "0.30.0",
+        "torch_version": "2.8.0+cpu"
+    }
+}

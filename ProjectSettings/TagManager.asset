@@ -11,11 +11,13 @@ TagManager:
   - Jetpack
   - Ressort
   - Casquette
+  - Alien
+  - PlatformRouge
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Player
   - Water
   - UI
   - 

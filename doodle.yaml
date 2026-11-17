@@ -1,12 +1,13 @@
+
 behaviors:
   DoodleJump:
     trainer_type: ppo
     hyperparameters:
       batch_size: 2048
-      buffer_size: 40960
-      learning_rate: 0.0002
-      beta: 0.0001
-      epsilon: 0.1
+      buffer_size: 20480
+      learning_rate: 0.0003
+      beta: 0.005
+      epsilon: 0.2
       lambd: 0.95
       num_epoch: 3
       learning_rate_schedule: linear
@@ -15,18 +16,50 @@ behaviors:
       hidden_units: 256
       num_layers: 2
       memory:
-        memory_size: 128
-        sequence_length: 64
+        sequence_length: 32
+        memory_size: 64
     reward_signals:
       extrinsic:
-        gamma: 0.995
+        gamma: 0.99
         strength: 1.0
-      #curiosity:
-       # gamma: 0.99
-        #strength: 0.0
-        #network_settings:
-         # hidden_units: 128
-        #learning_rate: 0.0003
+      curiosity:      #rajout de la curiosité
+        strength: 0.02
+        gamma: 0.99
+        network_settings:
+          hidden_units: 256
     max_steps: 15000000
     time_horizon: 128
     summary_freq: 25000
+
+environment_parameters:
+  alien_spawn_chance:
+    curriculum:
+      - name: Lecon0_Apprentissage_Saut
+        completion_criteria:
+          measure: reward
+          behavior: DoodleJump
+          signal_smoothing: true
+          min_lesson_length: 25     # S'assure que le score est stable sur 200 épisodes
+          threshold: 1000.0          # Objectif : Atteindre 5000 points de score moyen
+        value: 0.0                   # 0% d'Alien
+        
+      - name: Lecon1_Introduction_Ennemi
+        completion_criteria:
+          measure: reward
+          behavior: DoodleJump
+          signal_smoothing: true
+          min_lesson_length: 25
+          threshold: 2000.0         # Objectif : Atteindre 10000 points
+        value: 0.5                   # 0.5% de chance d'Alien
+        
+      - name: Lecon2_Augmentation_Risque
+        completion_criteria:
+          measure: reward
+          behavior: DoodleJump
+          signal_smoothing: true
+          min_lesson_length: 25
+          threshold: 3000.0         # Objectif : Atteindre 15000 points
+        value: 1.0                   # 1% de chance d'Alien
+        
+      - name: Lecon3_Difficulte_Finale
+        value: 2.0                   # 2% de chance d'Alien (Difficulté max, pas de threshold)

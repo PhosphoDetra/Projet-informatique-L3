@@ -11,7 +11,7 @@ public class PlatformMarron : MonoBehaviour
 
 
 
-    void Start()
+    void Awake()
     {
         //composant qui obtient l'image
         monSpriteRenderer = GetComponent<SpriteRenderer>();
@@ -20,16 +20,20 @@ public class PlatformMarron : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if(collision.relativeVelocity.y <= 0f)//si l'objet viens de haut 
+        if (collision.gameObject.GetComponent<PlayerController>() != null)
         {
-            monSpriteRenderer.sprite = imagePlateformeCassee;
-            //la platfoerm tombe et le joueur passe donc attraver 
-            doitTomber = true;
-            GetComponent<Collider2D>().enabled = false;
-            gameObject.tag = "Untagged";
+            if(collision.relativeVelocity.y <= 0f)//si l'objet viens de haut 
+            {
+                if (monSpriteRenderer != null)
+                    {
+                        monSpriteRenderer.sprite = imagePlateformeCassee;
+                    }
+                //la platfoerm tombe et le joueur passe donc attraver 
+                doitTomber = true;
+                GetComponent<Collider2D>().enabled = false;
+                gameObject.tag = "Untagged";
+            }
         }
-        
-
     }
 
 
