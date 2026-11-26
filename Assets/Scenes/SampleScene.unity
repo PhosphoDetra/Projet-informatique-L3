@@ -6573,6 +6573,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3785798718559317287, guid: fbc31ca6933d0154997567fcb540e216, type: 3}
+      propertyPath: chanceAlien
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 5762125658315668511, guid: fbc31ca6933d0154997567fcb540e216, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.40000153
@@ -6613,6 +6617,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7460745051133836931, guid: fbc31ca6933d0154997567fcb540e216, type: 3}
+      propertyPath: m_Model
+      value: 
+      objectReference: {fileID: 5022602860645237092, guid: 435de40ff60b9814c84a62b9f009ea6e, type: 3}
     - target: {fileID: 8940352995088331688, guid: fbc31ca6933d0154997567fcb540e216, type: 3}
       propertyPath: m_Name
       value: DoodleTrainingArea

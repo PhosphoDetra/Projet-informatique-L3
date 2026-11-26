@@ -164,6 +164,7 @@ public class PlayerController : Agent
 
         sensor.AddObservation(rb.linearVelocity.y);
         //pour sa vitesse
+        /*
         if (angleActuelCanon > 180f)
         {
             sensor.AddObservation((angleActuelCanon - 360f)/ 60f);
@@ -171,7 +172,7 @@ public class PlayerController : Agent
         else
         {
             sensor.AddObservation(angleActuelCanon / 60f);
-        }
+        }*/
     }
 
     public override void OnActionReceived(ActionBuffers actions)
@@ -251,6 +252,7 @@ public class PlayerController : Agent
     {
         AddReward(10.0f); // Donne une forte récompense à l'IA pour ce kill
         mesStats.aliensTues++;
+        Academy.Instance.StatsRecorder.Add("Aliens/Tues", 1f, StatAggregationMethod.Sum);
     }
 
 

@@ -11,7 +11,7 @@ public class PlatformSpawner : MonoBehaviour
     public GameObject PlatformMarron;
 
     public GameObject prefabAlien;
-    public float chanceAlien = 4.0f; //2% 
+    public float chanceAlien = 1f; //2% 
 
     private float currentChanceAlien = 0f;
 
@@ -104,7 +104,7 @@ public class PlatformSpawner : MonoBehaviour
                 jetpack.transform.localPosition = new Vector3(0f, 0.8f, 0f);
                 jetpack.transform.localScale = new Vector3(3f / parentScale.x, 3f / parentScale.y, 3f / parentScale.z);
             }
-            else if (chanceBonus <= chanceJetpack + currentChanceAlien)
+            else if (chanceBonus <= chanceJetpack + currentChanceAlien + chanceAlien)//chanceAlien est une valeur fix et current lié au curriculum learning
             {
                 GameObject alien = Instantiate(prefabAlien, newPlatform.transform);
                 alien.transform.localPosition = new Vector3(0f, alienHauteurVerticalOffset, 0f);

@@ -614,6 +614,10 @@ PrefabInstance:
       propertyPath: scoreManager
       value: 
       objectReference: {fileID: 5813768703189139725}
+    - target: {fileID: 2925738060686012078, guid: 568285bc41ab34d4a814c771d26320ae, type: 3}
+      propertyPath: vitesseRotationCanon
+      value: 360
+      objectReference: {fileID: 0}
     - target: {fileID: 3693195182325452301, guid: 568285bc41ab34d4a814c771d26320ae, type: 3}
       propertyPath: m_Sprite
       value: 

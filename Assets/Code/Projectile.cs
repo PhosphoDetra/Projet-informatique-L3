@@ -3,48 +3,40 @@ using UnityEngine;
 public class Projectile : MonoBehaviour
 {
     public float speed = 15f;
-    private float startY, startX;
-    public PlayerController tireur;
     public float limiteEcranX = 7f;
-    private float hauteurMaxEcran = 11.5f; 
-   
+    private float hauteurMaxEcran = 11.5f;
+    public PlayerController tireur;
+
+    private Vector3 depart;
+
     void Start()
     {
-        startY = transform.localPosition.y;
-        startX = transform.localPosition.x;
+        depart = transform.localPosition;
     }
 
-    void Update()
+    void FixedUpdate()
     {
-        // Avance vers le haut dans son repère local
-        transform.Translate(Vector3.up * speed * Time.deltaTime);
+        float distance = speed * Time.fixedDeltaTime;
 
-        // Correction : Distance correcte par rapport au point de départ horizontal
-        if (Mathf.Abs(transform.localPosition.x - startX) > limiteEcranX)
+        // Teste tout le segment parcouru pendant ce pas, pas seulement l'arrivée
+        RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position, transform.up, distance);
+        foreach (RaycastHit2D hit in hits)
         {
-            Destroy(gameObject);
-            return;
-        }
-
-        // Limite haute
-        if (transform.localPosition.y - startY > hauteurMaxEcran)
-        {
-            Destroy(gameObject);
-            return;
-        }
-    }
-
-    void OnTriggerEnter2D(Collider2D hitInfo)
-    {
-        if (hitInfo.CompareTag("Alien"))
-        {
-            if (tireur != null)
+            if (hit.collider != null && hit.collider.CompareTag("Alien"))
             {
-                tireur.RewardAlienKill();
+                if (tireur != null) tireur.RewardAlienKill();
+                Destroy(hit.collider.gameObject);
+                Destroy(gameObject);
+                return;//un seul kill par projectile
             }
+        }
 
-            Destroy(hitInfo.gameObject); // Détruit l'Alien
-            Destroy(gameObject); // Détruit le projectile
+        transform.Translate(Vector3.up * distance);
+
+        Vector3 delta = transform.localPosition - depart;
+        if (Mathf.Abs(delta.x) > limiteEcranX || delta.y > hauteurMaxEcran)
+        {
+            Destroy(gameObject);
         }
     }
 }
