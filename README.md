@@ -22,4 +22,4 @@ Projet universitaire consistant à recréer un jeu de type Doodle Jump sous Unit
    ```bash
    mlagents-learn config/doodle.yaml --run-id=DoodleJump_Run
 
-## Pour run le build, intallez le simplement et l'executer
+Pour run le build, intallez le simplement et l'executer.
