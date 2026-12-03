@@ -1,0 +1,50 @@
+{
+    "alien_spawn_chance": {
+        "lesson_num": 0
+    },
+    "DoodleJump": {
+        "checkpoints": [
+            {
+                "steps": 999934,
+                "file_path": "results\\DoodleJump_Final_02\\DoodleJump\\DoodleJump-999934.onnx",
+                "reward": 37.891297578811646,
+                "creation_time": 1796330386.1718214,
+                "auxillary_file_paths": [
+                    "results\\DoodleJump_Final_02\\DoodleJump\\DoodleJump-999934.pt"
+                ]
+            },
+            {
+                "steps": 1999879,
+                "file_path": "results\\DoodleJump_Final_02\\DoodleJump\\DoodleJump-1999879.onnx",
+                "reward": 726.7125736474991,
+                "creation_time": 1796331491.724322,
+                "auxillary_file_paths": [
+                    "results\\DoodleJump_Final_02\\DoodleJump\\DoodleJump-1999879.pt"
+                ]
+            },
+            {
+                "steps": 2049935,
+                "file_path": "results\\DoodleJump_Final_02\\DoodleJump\\DoodleJump-2049935.onnx",
+                "reward": 444.342383146286,
+                "creation_time": 1796331540.7406101,
+                "auxillary_file_paths": [
+                    "results\\DoodleJump_Final_02\\DoodleJump\\DoodleJump-2049935.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 2049935,
+            "file_path": "results\\DoodleJump_Final_02\\DoodleJump.onnx",
+            "reward": 444.342383146286,
+            "creation_time": 1796331540.7406101,
+            "auxillary_file_paths": [
+                "results\\DoodleJump_Final_02\\DoodleJump\\DoodleJump-2049935.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "0.30.0",
+        "torch_version": "2.8.0+cpu"
+    }
+}

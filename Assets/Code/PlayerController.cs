@@ -1,7 +1,10 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+
+//bibli pour les stats 
 using System.Collections;
+using System.Collections.Generic;
 
 //package pour l'IA
 using Unity.MLAgents;
@@ -18,15 +21,15 @@ public class PlayerController : Agent
     //public Camera localCamera;
     
 
-    private Rigidbody2D rb;
+    private Rigidbody2D rb;//corps physique de joueur 
     private float limiteEcranX = 5.5f; //delimite l'écran
     private SpriteRenderer spriteRenderer; //pour afficher le bonhomme
     
-    private float hauteurMaxAtteinte;//pour pouvoir comparer les scores des agent et leurs ddonner des reocmpenses
+    private float hauteurMaxAtteinte;//pour pouvoir comparer les scores des agent et leurs ddonner des reocmpenses (plus utiliser)
 
 
+    //info du jetpack
     private bool jetpackActif = false;
-
     public float vitesseJetpack = 10f; 
     public float dureeJetpack = 2f;
 
@@ -39,7 +42,7 @@ public class PlayerController : Agent
     
 
 
-
+    //varibale cannon
     public float vitesseRotationCanon = 180f; //vitesse de rotation en degrés/seconde
     public float angleMinCanon = -60f;
     public float angleMaxCanon = 60f; 
@@ -50,38 +53,69 @@ public class PlayerController : Agent
     [Header("Identifiant Unique pour la Sauvegarde")]
     public string agentID = ""; 
     
-    //statistiques
+    //statistiques tensorboard
     private PlayerStats mesStats;
 
+    private const string CauseVide = "vide";
+    private const string CauseAlien = "alien";
+
+    //évite de terminer / compter deux fois le même épisode
+    private bool episodeTermine = false;
+
+    //compteurs remis à zéro à chaque épisode
+    private int tirsEpisode;
+    private int killsEpisode;
+    private int marronTouches;
+    private int jetpackPris;
+    private int atterrissages;
+    private int atterrissagesCentre;
+
+    //récompense cumulée par source, pour voir d'où vient la récompense de l'agent
+    private readonly Dictionary<string, float> rewardParSource = new Dictionary<string, float>();
 
 
+
+    
+    void Awake()
+    {
+        // Garanti d'être exécuté avant tout Update()
+        rb = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+    }
+    
     //vue que OnEpiosdeBegin se lance avant start cela peut causer des problemes donc on utilise Initialize pour etre sur que cela soit dans le bonne ordre
     public override void Initialize()
     {
-        rb = GetComponent<Rigidbody2D>(); //recup le moteur physique pour le joueur
-        spriteRenderer = GetComponent<SpriteRenderer>();//recup le sprite
-
         if (string.IsNullOrEmpty(agentID))
+        //code IA 
         {
-            // Option A (Recommandée) : Utilise le nom de l'objet dans la hiérarchie (ex: "Doodle (1)", "Doodle (2)")
-            agentID = gameObject.name;
+            int indexClone = (transform.parent != null) ? transform.parent.GetSiblingIndex() : 0;
+            agentID = $"{gameObject.name}_{indexClone}";
         }
 
-        mesStats = SaveManager.Load(agentID);//chargement des stat
+        mesStats = SaveManager.Load(agentID);
+
+        // Sécurité indispensable si aucun fichier de sauvegarde n'existe encore
+        if (mesStats == null)
+        {
+            mesStats = new PlayerStats();
+        }
     }
 
  
 
     void Update()
         {
+            if (rb == null) return;
+            if (episodeTermine) return;
+
             Vector2 position = transform.localPosition;
 
             //limite de la mort 
             if(transform.localPosition.y < -9f)//fixe
             {
-                SetReward(-1f); //punit l'agent car mort (tomber)
-                mesStats.mortParVide ++;
-                EndEpisode(); //cut de la partie qui redemarre OnEpisodeBegin
+
+                TerminerEpisode(CauseVide);
                 return;
 
             }
@@ -101,9 +135,9 @@ public class PlayerController : Agent
             if(position.y > 0f)
             {
                 float deplacementY = position.y;
-                position.y = 0f; // Bloque le joueur au centre
+                position.y = 0f; //Bloque le joueur au centre
 
-                AddReward(deplacementY); // L'IA est récompensée en continu pour son ascension
+                Rew(deplacementY, "Hauteur"); //L'IA est récompensée en continu pour son ascension
 
                 if(spawner != null) spawner.MouvementPlatforme(deplacementY);
                 if(scoreManager != null) scoreManager.AjouterScore(deplacementY);
@@ -111,11 +145,11 @@ public class PlayerController : Agent
                 rb.position = new Vector2(transform.position.x, transform.parent.position.y);
 
             }
-
+            /*
             if (rb != null)
             {
                 Debug.Log($"[{gameObject.name}] Vitesse Total: {rb.linearVelocity.magnitude:F2} | X: {rb.linearVelocity.x:F2} | Y: {rb.linearVelocity.y:F2}");
-            }
+            }*/
             if(jetpackActif)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, vitesseJetpack);
@@ -132,6 +166,25 @@ public class PlayerController : Agent
     public override void OnEpisodeBegin()
     {
         mesStats.episodesJoues++;
+
+        //remise à zéro des stats de l'épisode
+        episodeTermine = false;
+        tirsEpisode = 0;
+        killsEpisode = 0;
+        marronTouches = 0;
+        jetpackPris = 0;
+        atterrissages = 0;
+        atterrissagesCentre = 0;
+        rewardParSource.Clear();
+
+        //remise à zéro du canon
+        angleActuelCanon = 0f;
+        if (BaseTir != null) 
+        {
+            BaseTir.localRotation = Quaternion.identity;
+        }
+        tempsTir = 0f;
+
 
         jetpackActif = false;
         StopAllCoroutines();
@@ -150,8 +203,6 @@ public class PlayerController : Agent
         {
             spawner.ResetSpawner();//recree l'environnement de 0
         }
-
-        
     }
 
     public override void CollectObservations(VectorSensor sensor)
@@ -186,7 +237,7 @@ public class PlayerController : Agent
         float moveInput = 0f;
         if (moveAction == 0)
         {
-            AddReward(0.001f);
+            Rew(0.001f, "Immobile");
         }
         else if (moveAction == 1) 
         {
@@ -202,17 +253,15 @@ public class PlayerController : Agent
             }
 
         RotationCanon(turnAction);
+        EnregistrerStatsAction(moveAction, turnAction);
 
         if (shootAction == 1 && Time.time >= tempsTir)
         {
             Shoot();
             tempsTir = Time.time + espacementTempsTir;
             
-           AddReward(-0.02f); //pour éviter les abus
+           Rew(-0.02f, "PenaliteTir"); //pour éviter les abus
         }
-
-        
-
 
         rb.linearVelocity = new Vector2(moveInput * vitesse, rb.linearVelocity.y);
     }
@@ -220,6 +269,8 @@ public class PlayerController : Agent
     void Shoot()
     {
         mesStats.tirsTires++;
+        tirsEpisode++;
+
         //crée la balle au niveau du BaseTir
         GameObject proj = Instantiate(Projectile, BaseTir.position, BaseTir.rotation, transform.parent);
         Projectile projScript = proj.GetComponent<Projectile>();
@@ -250,7 +301,8 @@ public class PlayerController : Agent
 
     public void RewardAlienKill()
     {
-        AddReward(10.0f); // Donne une forte récompense à l'IA pour ce kill
+        Rew(10.0f, "Kill"); // Donne une forte récompense à l'IA pour ce kill
+        killsEpisode++;
         mesStats.aliensTues++;
         Academy.Instance.StatsRecorder.Add("Aliens/Tues", 1f, StatAggregationMethod.Sum);
     }
@@ -286,58 +338,60 @@ public class PlayerController : Agent
     }
     void OnCollisionEnter2D(Collision2D collision)
     {
-    if (collision.gameObject.CompareTag("PlatformMarron"))
-    {
-        // 1. Est-ce que le joueur est en train de tomber ? (vitesse Y négative)
-        bool isFalling = rb.linearVelocityY <= 0.1f;
-        
-        // 2. Est-ce que le contact s'est fait sur le DESSUS de la plateforme ?
-        // (Une normale orientée vers le haut, c'est-à-dire > 0.5f)
-        bool hitTop = collision.GetContact(0).normal.y > 0.5f;
+        if (episodeTermine) return;
 
-        // Si et SEULEMENT SI le joueur tombe PAR-DESSUS le piège
-        if (isFalling && hitTop) 
+        if (collision.gameObject.CompareTag("PlatformMarron"))
         {
-            AddReward(-20.0f);
-        }
-    }else
-    { 
-        if(collision.gameObject.CompareTag("Platform") || 
-            collision.gameObject.CompareTag("PlatformBleu") || 
-            collision.gameObject.CompareTag("PlatformBlanc"))
+            //le joueur est en train de tomber ? (vitesse Y negative)
+            bool isFalling = rb.linearVelocityY <= 0.1f;
+            
+            //le contact s'est fait par le dussus de la plateforme ?
+            bool hitTop = collision.GetContact(0).normal.y > 0.5f;
+
+            // Ssi le joueur tombe pa dessus le piège
+            if (isFalling && hitTop) 
             {
-                bool isFalling = rb.linearVelocityY <= 0.1f;
-                bool hitTop = collision.GetContact(0).normal.y > 0.5f;
-
-                if (isFalling && hitTop) 
+                marronTouches++;
+                Rew(-20.0f, "Marron");
+            }
+        }else
+        { 
+            if(collision.gameObject.CompareTag("Platform") || 
+                collision.gameObject.CompareTag("PlatformBleu") || 
+                collision.gameObject.CompareTag("PlatformBlanc"))
                 {
-                    mesStats.totalSauts ++;
-                    float distanceCentre = Mathf.Abs(transform.localPosition.x - collision.transform.localPosition.x);
+                    bool isFalling = rb.linearVelocityY <= 0.1f;
+                    bool hitTop = collision.GetContact(0).normal.y > 0.5f;
 
-                    //si bien au centre
-                    if(distanceCentre < 0.15f)
+                    if (isFalling && hitTop) 
                     {
-                    AddReward(0.5f); 
-                    }
-                    else if (distanceCentre < 0.4f)
-                    {
-                    AddReward(0.1f); //ok
-                    }
-                    else 
-                    {
-                        AddReward(-0.05f); //pour éviter qu'il frole les bords
+                        mesStats.totalSauts ++;
+                        atterrissages++;
+
+                        float distanceCentre = Mathf.Abs(transform.localPosition.x - collision.transform.localPosition.x);
+
+                        //si bien au centre
+                        if(distanceCentre < 0.15f)
+                        {
+                            Rew(0.5f, "Atterrissage");//bien
+                        }
+                        else if (distanceCentre < 0.4f)
+                        {
+                            Rew(0.1f, "Atterrissage"); //ok
+                        }
+                        else 
+                        {
+                            Rew(-0.05f, "Atterrissage"); //pour éviter qu'il frole les bords
+                        }
                     }
                 }
             }
-        }
 
-        if (collision.gameObject.CompareTag("Alien"))
-        {
-            SetReward(-1.0f);
-            mesStats.mortParAlien ++;
-            EndEpisode();
-            return;
-        }
+            if (collision.gameObject.CompareTag("Alien"))
+            {
+                TerminerEpisode(CauseAlien);
+                return;
+            }
     }
 
     public void ActiverJetpack()
@@ -354,9 +408,82 @@ public class PlayerController : Agent
 
     void OnApplicationQuit()
         {
-            // Sauvegarde avant de fermer le jeu
+            //sauvegarde avant de fermer le jeu
             SaveManager.Save(mesStats, agentID);
         }
+
+
+
+
+    //fonction pou les stats de tensor 
+
+    //AddReward + mémorisation de la source
+    void Rew(float valeur, string source)
+    {
+        AddReward(valeur);
+        Noter(source, valeur);
+    }
+
+    void Noter(string source, float valeur)
+    {
+        rewardParSource.TryGetValue(source, out float actuel);
+        rewardParSource[source] = actuel + valeur;
+    }
+
+    //point unique de fin d'épisode : évite les doublons de EndEpisode et de stats
+    void TerminerEpisode(string cause)
+    {
+        if (episodeTermine) return;
+        episodeTermine = true;
+
+        SetReward(-1f); //punit l'agent (chute ou alien)
+        Noter("Mort", -1f);
+
+        if (cause == CauseVide) mesStats.mortParVide++;
+        else if (cause == CauseAlien) mesStats.mortParAlien++;
+
+        EnvoyerStatsEpisode(cause);
+        EndEpisode(); //cut de la partie qui redemarre OnEpisodeBegin
+    }
+
+    //stats envoyées une seule fois par épisode juste avant EndEpisode()
+    void EnvoyerStatsEpisode(string cause)
+    {
+        var s = Academy.Instance.StatsRecorder;
+
+        s.Add("Jeu/ScoreFinal", scoreManager != null ? scoreManager.score : 0f);
+
+        s.Add("Mort/Vide", cause == CauseVide ? 1f : 0f);
+        s.Add("Mort/Alien", cause == CauseAlien ? 1f : 0f);
+
+        s.Add("Tir/TirsParEpisode", tirsEpisode);
+        s.Add("Tir/KillsParEpisode", killsEpisode);
+        if (tirsEpisode > 0)
+            s.Add("Tir/Precision", (float)killsEpisode / tirsEpisode);
+
+        s.Add("Piege/MarronTouche", marronTouches);
+        s.Add("Jetpack/Pris", jetpackPris);
+
+        if (atterrissages > 0)
+            s.Add("Plateforme/AtterrissageCentre", (float)atterrissagesCentre / atterrissages);
+
+        foreach (var kv in rewardParSource)
+            s.Add("Reward/" + kv.Key, kv.Value);
+    }
+
+    //stats envoyées à chaque pas de décision
+    void EnregistrerStatsAction(int moveAction, int turnAction)
+    {
+        var s = Academy.Instance.StatsRecorder;
+
+        s.Add("Mouvement/Gauche", moveAction == 1 ? 1f : 0f);
+        s.Add("Mouvement/Droite", moveAction == 2 ? 1f : 0f);
+        s.Add("Mouvement/Immobile", moveAction == 0 ? 1f : 0f);
+
+        s.Add("Canon/ActionGauche", turnAction == 1 ? 1f : 0f);
+        s.Add("Canon/ActionDroite", turnAction == 2 ? 1f : 0f);
+        s.Add("Canon/Angle", angleActuelCanon, StatAggregationMethod.Histogram);
+    }
 }
 
 
